@@ -226,3 +226,4 @@ C:\Users\ubaid\source\repos\BlazorAI\BlazorAI\bin\Debug\net10.0\runtimes\win\lib
 C:\Users\ubaid\source\repos\BlazorAI\BlazorAI\bin\Debug\net10.0\Markdig.dll
 C:\Users\ubaid\source\repos\BlazorAI\BlazorAI\obj\Debug\net10.0\compressed\i053cxg6eg-{0}-92a21rmk0b-92a21rmk0b.gz
 C:\Users\ubaid\source\repos\BlazorAI\BlazorAI\obj\Debug\net10.0\compressed\wqxijqwcdd-{0}-92a21rmk0b-92a21rmk0b.gz
+C:\Users\ubaid\source\repos\BlazorAI\BlazorAI\obj\Debug\net10.0\BlazorAI.sourcelink.json

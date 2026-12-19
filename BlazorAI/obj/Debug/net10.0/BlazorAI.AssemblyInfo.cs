@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorAI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4275b107d27d71b9f114d0187e5b5d8eca702bb")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorAI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorAI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
