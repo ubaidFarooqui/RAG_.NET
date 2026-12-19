@@ -19,5 +19,5 @@ ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 
 COPY --from=build /app/publish .
-COPY --from=build /src/markdown-files ./markdown-files
+COPY markdown-files ./markdown-files
 ENTRYPOINT ["dotnet", "BlazorAI.dll"]
