@@ -139,6 +139,65 @@ app.MapPost("/login", async (HttpContext context, IConfiguration config) =>
     return Results.Redirect("/");
 }).AllowAnonymous().DisableAntiforgery();
 
+///////////////////////
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value ?? string.Empty;
+    var isAuthenticated = context.User.Identity?.IsAuthenticated == true;
+    var isAuthRoute = path.StartsWith("/login", StringComparison.OrdinalIgnoreCase)
+        || path.StartsWith("/logout", StringComparison.OrdinalIgnoreCase);
+
+    if (!isAuthenticated || isAuthRoute)
+    {
+        await next();
+        return;
+    }
+
+    var originalBody = context.Response.Body;
+    await using var buffer = new MemoryStream();
+    context.Response.Body = buffer;
+
+    try
+    {
+        await next();
+
+        buffer.Position = 0;
+        var contentType = context.Response.ContentType ?? string.Empty;
+        var isHtml = contentType.Contains("text/html", StringComparison.OrdinalIgnoreCase);
+
+        if (isHtml && context.Response.StatusCode is >= 200 and < 300)
+        {
+            var html = await new StreamReader(buffer).ReadToEndAsync();
+            const string logoutWidget = """
+                <a href="/logout" style="position:fixed;top:14px;right:16px;z-index:99999;padding:8px 14px;background:#111827;color:#ffffff;text-decoration:none;border-radius:8px;font:600 13px/1 system-ui,-apple-system,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18);">Logout</a>
+                """;
+
+            if (html.Contains("</body>", StringComparison.OrdinalIgnoreCase))
+            {
+                html = System.Text.RegularExpressions.Regex.Replace(
+                    html,
+                    "</body>",
+                    logoutWidget + "</body>",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.RightToLeft);
+            }
+
+            var bytes = System.Text.Encoding.UTF8.GetBytes(html);
+            context.Response.ContentLength = bytes.Length;
+            context.Response.Body = originalBody;
+            await context.Response.Body.WriteAsync(bytes);
+            return;
+        }
+
+        buffer.Position = 0;
+        await buffer.CopyToAsync(originalBody);
+    }
+    finally
+    {
+        context.Response.Body = originalBody;
+    }
+});
+/////////////////////
+
 // 4. Logout endpoint
 app.MapGet("/logout", async (HttpContext context) =>
 {
